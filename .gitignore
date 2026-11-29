@@ -36,7 +36,7 @@ pnpm-debug.log*
 !.tool-versions
 .env*
 
-# Claude Code local state
-.claude/worktrees/
-.claude/scheduled_tasks.lock
-.claude/settings.local.json
+# BEGIN ambit - managed block, rewritten by `ambit install`; edits are lost
+.ambit/
+.claude/skills
+# END ambit
