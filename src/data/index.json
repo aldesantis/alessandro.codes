@@ -28987,6 +28987,16 @@
   },
   {
     "ids": [
+      "Caciocavallo",
+      "caciocavallo"
+    ],
+    "slug": "caciocavallo",
+    "type": "ingredients",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
       "Canned tuna in oil",
       "canned-tuna-in-oil"
     ],
@@ -29021,6 +29031,16 @@
       "capers"
     ],
     "slug": "capers",
+    "type": "ingredients",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
+      "Pork capocollo",
+      "capocollo"
+    ],
+    "slug": "capocollo",
     "type": "ingredients",
     "outboundLinks": [],
     "inboundLinks": []
@@ -29297,6 +29317,16 @@
   },
   {
     "ids": [
+      "Couscous",
+      "couscous"
+    ],
+    "slug": "couscous",
+    "type": "ingredients",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
       "Cow ricotta",
       "cow-ricotta"
     ],
@@ -29481,6 +29511,16 @@
       "extra-virgin-olive-oil"
     ],
     "slug": "extra-virgin-olive-oil",
+    "type": "ingredients",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
+      "Fennel seeds",
+      "fennel-seeds"
+    ],
+    "slug": "fennel-seeds",
     "type": "ingredients",
     "outboundLinks": [],
     "inboundLinks": []
@@ -29829,6 +29869,16 @@
   },
   {
     "ids": [
+      "Ground lamb",
+      "ground-lamb"
+    ],
+    "slug": "ground-lamb",
+    "type": "ingredients",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
       "Ground pork",
       "ground-pork"
     ],
@@ -29903,6 +29953,16 @@
       "hot-paprika"
     ],
     "slug": "hot-paprika",
+    "type": "ingredients",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
+      "Hot sauce",
+      "hot-sauce"
+    ],
+    "slug": "hot-sauce",
     "type": "ingredients",
     "outboundLinks": [],
     "inboundLinks": []
@@ -30090,6 +30150,16 @@
   },
   {
     "ids": [
+      "Marjoram",
+      "marjoram"
+    ],
+    "slug": "marjoram",
+    "type": "ingredients",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
       "Mayonnaise",
       "mayonnaise"
     ],
@@ -30184,6 +30254,16 @@
       "mullet-bottarga"
     ],
     "slug": "mullet-bottarga",
+    "type": "ingredients",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
+      "Multigrain flour",
+      "multigrain-flour"
+    ],
+    "slug": "multigrain-flour",
     "type": "ingredients",
     "outboundLinks": [],
     "inboundLinks": []
@@ -30531,6 +30611,16 @@
   },
   {
     "ids": [
+      "Pita",
+      "pita"
+    ],
+    "slug": "pita",
+    "type": "ingredients",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
       "Plain yogurt",
       "plain-yogurt"
     ],
@@ -30585,6 +30675,16 @@
       "powdered-sugar"
     ],
     "slug": "powdered-sugar",
+    "type": "ingredients",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
+      "Prosciutto crudo",
+      "prosciutto-crudo"
+    ],
+    "slug": "prosciutto-crudo",
     "type": "ingredients",
     "outboundLinks": [],
     "inboundLinks": []
@@ -31200,6 +31300,16 @@
       "tuscan-kale"
     ],
     "slug": "tuscan-kale",
+    "type": "ingredients",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
+      "Type 1 flour",
+      "type-1-flour"
+    ],
+    "slug": "type-1-flour",
     "type": "ingredients",
     "outboundLinks": [],
     "inboundLinks": []
@@ -38874,18 +38984,38 @@
   },
   {
     "ids": [
-      "Aioli sauce",
-      "aioli-sauce"
+      "Air-fryer bombette",
+      "air-fryer-bombette"
     ],
-    "slug": "aioli-sauce",
+    "slug": "air-fryer-bombette",
     "type": "recipes",
     "outboundLinks": [],
-    "inboundLinks": [
+    "inboundLinks": []
+  },
+  {
+    "ids": [
+      "Air-fryer crispy potatoes",
+      "air-fryer-crispy-potatoes"
+    ],
+    "slug": "air-fryer-crispy-potatoes",
+    "type": "recipes",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
+      "Air-fryer pizza",
+      "air-fryer-pizza"
+    ],
+    "slug": "air-fryer-pizza",
+    "type": "recipes",
+    "outboundLinks": [
       {
-        "slug": "cauliflower-fritters",
+        "slug": "multigrain-pizza-dough",
         "type": "recipes"
       }
-    ]
+    ],
+    "inboundLinks": []
   },
   {
     "ids": [
@@ -39048,16 +39178,6 @@
   },
   {
     "ids": [
-      "Blueberry risotto with taleggio and crispy speck",
-      "blueberry-risotto-with-taleggio-and-crispy-speck"
-    ],
-    "slug": "blueberry-risotto-with-taleggio-and-crispy-speck",
-    "type": "recipes",
-    "outboundLinks": [],
-    "inboundLinks": []
-  },
-  {
-    "ids": [
       "Bolognese lasagna",
       "bolognese-lasagna"
     ],
@@ -39133,16 +39253,6 @@
   },
   {
     "ids": [
-      "Calamari with peppers, olives, and capers",
-      "calamari-with-peppers-olives-and-capers"
-    ],
-    "slug": "calamari-with-peppers-olives-and-capers",
-    "type": "recipes",
-    "outboundLinks": [],
-    "inboundLinks": []
-  },
-  {
-    "ids": [
       "Carbonara pinsa",
       "carbonara-pinsa"
     ],
@@ -39158,12 +39268,7 @@
     ],
     "slug": "cauliflower-fritters",
     "type": "recipes",
-    "outboundLinks": [
-      {
-        "slug": "aioli-sauce",
-        "type": "recipes"
-      }
-    ],
+    "outboundLinks": [],
     "inboundLinks": []
   },
   {
@@ -39320,6 +39425,16 @@
         "type": "recipes"
       }
     ]
+  },
+  {
+    "ids": [
+      "Couscous with roasted vegetables and crispy chickpeas",
+      "couscous-with-roasted-vegetables-and-crispy-chickpeas"
+    ],
+    "slug": "couscous-with-roasted-vegetables-and-crispy-chickpeas",
+    "type": "recipes",
+    "outboundLinks": [],
+    "inboundLinks": []
   },
   {
     "ids": [
@@ -39549,6 +39664,21 @@
   },
   {
     "ids": [
+      "Multigrain pizza dough",
+      "multigrain-pizza-dough"
+    ],
+    "slug": "multigrain-pizza-dough",
+    "type": "recipes",
+    "outboundLinks": [],
+    "inboundLinks": [
+      {
+        "slug": "air-fryer-pizza",
+        "type": "recipes"
+      }
+    ]
+  },
+  {
+    "ids": [
       "Mushroom veal scaloppine",
       "mushroom-veal-scaloppine"
     ],
@@ -39759,6 +39889,16 @@
   },
   {
     "ids": [
+      "Pita stuffed with spiced meat",
+      "pita-stuffed-with-spiced-meat"
+    ],
+    "slug": "pita-stuffed-with-spiced-meat",
+    "type": "recipes",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
       "Ponzu sauce",
       "ponzu-sauce"
     ],
@@ -39932,6 +40072,16 @@
       "ricotta-and-saffron-pasta"
     ],
     "slug": "ricotta-and-saffron-pasta",
+    "type": "recipes",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
+      "Roman-style saltimbocca",
+      "roman-style-saltimbocca"
+    ],
+    "slug": "roman-style-saltimbocca",
     "type": "recipes",
     "outboundLinks": [],
     "inboundLinks": []
