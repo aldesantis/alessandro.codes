@@ -8,10 +8,22 @@ interface Props {
   items: { id: string; label: string }[];
   /** Optional one-line explanation shown under the options. */
   legend?: string;
+  /** The options that start ticked; ["all"] (the default) ticks "All". */
+  selected?: string[];
 }
 
-const { label, filterCategory, items, legend } = Astro.props;
+const { label, filterCategory, items, legend, selected = ["all"] } = Astro.props;
 const menuId = `content-filter-${filterCategory}`;
+
+// Render the starting selection the way the content-grid controller does
+// (updateFilterValues), so nothing changes when it connects.
+const isFiltered = !selected.includes("all");
+let filterValue = "";
+if (isFiltered && selected.length === 1) {
+  filterValue = `: ${items.find((item) => item.id === selected[0])?.label ?? selected[0]}`;
+} else if (isFiltered) {
+  filterValue = `: ${selected.length} selected`;
+}
 ---
 
 <div
@@ -27,6 +39,7 @@ const menuId = `content-filter-${filterCategory}`;
     data-content-grid-target="filterButton"
     data-filter-category={filterCategory}
     data-action="click->content-filter#toggle"
+    data-active={isFiltered ? "" : undefined}
     class:list={[
       "group inline-flex min-h-9 max-w-full cursor-pointer items-center justify-center gap-2 pointer-coarse:min-h-11",
       "rounded-md border border-rule bg-surface px-3 py-1.5",
@@ -43,7 +56,8 @@ const menuId = `content-filter-${filterCategory}`;
         data-content-grid-target="filterValue"
         data-filter-category={filterCategory}
         class="max-w-48 truncate font-semibold text-link"
-      ></span>
+        set:text={filterValue}
+      />
     </span>
     <ChevronDownIcon class="shrink-0 text-ink-subtle duration-150 group-aria-expanded:rotate-180 motion-reduce:transition-none" />
   </button>
@@ -61,9 +75,14 @@ const menuId = `content-filter-${filterCategory}`;
     ]}
   >
     <div class="max-h-80 overflow-y-auto py-1">
-      <ContentGridFilterItem id="all" label="All" filterCategory={filterCategory} isAll={true} />
+      <ContentGridFilterItem id="all" label="All" filterCategory={filterCategory} isAll={true} checked={!isFiltered} />
       {items.map((item) => (
-        <ContentGridFilterItem id={item.id} label={item.label} filterCategory={filterCategory} />
+        <ContentGridFilterItem
+          id={item.id}
+          label={item.label}
+          filterCategory={filterCategory}
+          checked={isFiltered && selected.includes(item.id)}
+        />
       ))}
     </div>
     {legend && <p class="border-t border-rule px-3 py-2 text-xs text-pretty text-ink-muted">{legend}</p>}

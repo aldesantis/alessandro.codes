@@ -43,7 +43,11 @@ const filters = [await collectionFilter()];
   <div class="mt-12">
     <hr class="mb-6 border-rule" />
     <ContentGrid
-      searchParams={{ relatedTo: topic.id, collections: ["essays", "books", "notes", "talks", "recipes"] }}
+      searchParams={{
+        relatedTo: topic.id,
+        collections: ["essays", "books", "notes", "talks", "recipes"],
+        finishedBooks: true,
+      }}
       itemSize="M"
       filters={filters}
     />

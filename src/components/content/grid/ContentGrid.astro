@@ -13,6 +13,11 @@ interface Props {
   filters?: GardenFilter[];
   /** Heading level of each card title: 2 when the page h1 sits directly above, 3 under a section h2. */
   headingLevel?: 2 | 3;
+  /**
+   * The selection each filter starts with, instead of "All" (e.g. finished
+   * books on /books). Only applies to a filter that ends up with UI.
+   */
+  defaultFilters?: Record<string, string[]>;
 }
 
 /** Cards rendered per page, on the server and per "Show more" click. */
@@ -28,7 +33,7 @@ const FILTER_LEGENDS: Record<string, string> = {
   readingStatus: "Distilled books are the ones whose ideas I’ve turned into notes.",
 };
 
-const { searchParams, itemSize, filters = [], headingLevel = 2 } = Astro.props;
+const { searchParams, itemSize, filters = [], headingLevel = 2, defaultFilters = {} } = Astro.props;
 const { limit, ...unlimitedParams } = searchParams;
 
 // Run the same search the client runs, so the first page is in the HTML (no JS
@@ -46,9 +51,6 @@ const resolvedEntries = await Promise.all(
 const entries = sortEntries(
   resolvedEntries.filter((entry): entry is ZendoCollectionEntry => entry !== undefined)
 ).slice(0, limit);
-
-const firstPage = entries.slice(0, PAGE_SIZE);
-const remaining = entries.length - firstPage.length;
 
 type FilterItem = Awaited<ReturnType<NonNullable<GardenFilter["ui"]>["getItems"]>>[number];
 
@@ -75,6 +77,42 @@ if (entries.length >= MIN_ITEMS_FOR_FILTERS) {
   }
 }
 
+// Each UI filter starts at its default, or at "All".
+const initialFilters: Record<string, string[]> = {};
+const defaults: Record<string, string[]> = {};
+
+for (const { filter, items } of filtersWithUi) {
+  // Keep only the options this list offers (no book may be Distilled yet), so
+  // the menu shows the whole default as ticked.
+  const offered = new Set(items.map((item) => item.id));
+  const defaultSelection = defaultFilters[filter.id]?.filter((id) => offered.has(id)) ?? [];
+
+  if (defaultSelection.length > 0) {
+    initialFilters[filter.id] = defaultSelection;
+    defaults[filter.id] = defaultSelection;
+  } else {
+    initialFilters[filter.id] = ["all"];
+  }
+}
+
+// The default view: the subset of `entries` the default filters match, in the
+// same order. The full list still sets the order and backs the "All" choice.
+let defaultEntries = entries;
+
+if (Object.keys(defaults).length > 0) {
+  const defaultResult = await Astro.callAction(actions.search, { ...unlimitedParams, ...defaults });
+
+  if (defaultResult.error) {
+    throw defaultResult.error;
+  }
+
+  const matches = new Set(defaultResult.data.items.map((item) => `${item.type}/${item.id}`));
+  defaultEntries = entries.filter((entry) => matches.has(`${entry.collection}/${entry.id}`));
+}
+
+const firstPage = defaultEntries.slice(0, PAGE_SIZE);
+const remaining = defaultEntries.length - firstPage.length;
+
 const collections = (searchParams.collections ?? []) as ZendoCollectionId[];
 const isBooksOnly = collections.length === 1 && collections[0] === "books";
 
@@ -100,14 +138,10 @@ const messageClass = "col-span-full py-4 font-sans text-sm text-ink-muted";
   data-content-grid-items-value={JSON.stringify(entries.map((entry) => `${entry.collection}/${entry.id}`))}
   data-content-grid-page-size-value={PAGE_SIZE}
   data-content-grid-rendered-value={firstPage.length}
-  data-content-grid-filters-value={JSON.stringify(
-    filtersWithUi.reduce(
-      (acc, { filter }) => {
-        acc[filter.id] = ["all"];
-        return acc;
-      },
-      {} as Record<string, string[]>
-    )
+  data-content-grid-filters-value={JSON.stringify(initialFilters)}
+  data-content-grid-defaults-value={JSON.stringify(defaults)}
+  data-content-grid-default-items-value={JSON.stringify(
+    defaultEntries.map((entry) => `${entry.collection}/${entry.id}`)
   )}
 >
   <template data-content-grid-target="noMatchesTemplate">
@@ -137,6 +171,7 @@ const messageClass = "col-span-full py-4 font-sans text-sm text-ink-muted";
           filterCategory={filter.id}
           items={items}
           legend={FILTER_LEGENDS[filter.id]}
+          selected={initialFilters[filter.id]}
         />
       ))}
     </div>

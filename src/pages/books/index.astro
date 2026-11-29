@@ -17,6 +17,7 @@ import ContentGrid from "@components/content/grid/ContentGrid.astro";
   <ContentGrid
     headingLevel={2}
     searchParams={{ collections: ["books"] }}
+    defaultFilters={{ readingStatus: ["read", "distilled"] }}
     itemSize="S"
     filters={await Promise.all([readingStatusFilter(), topicFilter()])}
   />

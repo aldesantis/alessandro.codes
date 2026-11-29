@@ -15,7 +15,7 @@ import { topicFilter, collectionFilter } from "src/lib/filters";
 
   <ContentGrid
     headingLevel={2}
-    searchParams={{ collections: ["essays", "books", "notes", "talks"] }}
+    searchParams={{ collections: ["essays", "books", "notes", "talks"], finishedBooks: true }}
     itemSize="M"
     filters={await Promise.all([topicFilter(), collectionFilter()])}
   />

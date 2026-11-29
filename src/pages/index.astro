@@ -74,7 +74,11 @@ import ContentGrid from "@components/content/grid/ContentGrid.astro";
         </div>
       </div>
 
-      <ContentGrid searchParams={{ collections: ["books"], limit: 6 }} itemSize="M" headingLevel={3} />
+      <ContentGrid
+        searchParams={{ collections: ["books"], finishedBooks: true, limit: 6 }}
+        itemSize="M"
+        headingLevel={3}
+      />
     </Section>
   </div>
 </Layout>

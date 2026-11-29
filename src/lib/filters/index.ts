@@ -8,3 +8,4 @@ export { default as dietFilter } from "./diet";
 export { default as recipeTypeFilter } from "./recipeType";
 export { default as nameFilter } from "./name";
 export { default as relatedToFilter } from "./relatedTo";
+export { default as finishedBooksFilter } from "./finishedBooks";
