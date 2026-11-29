@@ -40,8 +40,12 @@ export default class ContentGridController extends Controller {
   static override values = {
     searchParams: { type: Object, default: {} },
     filters: { type: Object, default: {} },
+    // The selection each filter starts with; a missing category starts at "All".
+    defaults: { type: Object, default: {} },
     // Every entry in the unfiltered list, as "collection/id", in display order.
     items: { type: Array, default: [] },
+    // The entries the default selection shows, as "collection/id", in display order.
+    defaultItems: { type: Array, default: [] },
     pageSize: { type: Number, default: 24 },
     // How many items the grid currently shows (the server renders the first page).
     rendered: { type: Number, default: 0 },
@@ -59,7 +63,9 @@ export default class ContentGridController extends Controller {
   declare readonly filterValueTargets: HTMLElement[];
   declare searchParamsValue: Record<string, unknown>;
   declare filtersValue: Filters;
+  declare defaultsValue: Filters;
   declare itemsValue: string[];
+  declare defaultItemsValue: string[];
   declare pageSizeValue: number;
   declare renderedValue: number;
 
@@ -70,15 +76,15 @@ export default class ContentGridController extends Controller {
   private searchId = 0;
 
   override connect(): void {
-    this.visibleItems = this.itemsValue;
+    this.visibleItems = this.defaultItemsValue;
     this.readFiltersFromUrl();
     this.updateCheckboxStates();
 
-    // The server rendered the unfiltered list; only search if the URL asks for a filtered one.
-    if (this.hasActiveFilters()) {
-      this.performSearch();
-    } else {
+    // The server rendered the default view; only search if the URL asks for another one.
+    if (this.isDefaultSelection()) {
       this.updateMoreButton();
+    } else {
+      this.performSearch();
     }
   }
 
@@ -105,7 +111,7 @@ export default class ContentGridController extends Controller {
   clearFilters(): void {
     const cleared: Filters = {};
     for (const category of Object.keys(this.filtersValue)) {
-      cleared[category] = ["all"];
+      cleared[category] = this.defaultFor(category);
     }
     this.filtersValue = cleared;
 
@@ -133,7 +139,9 @@ export default class ContentGridController extends Controller {
 
   /**
    * Restores filters from the query string (e.g. `?topics=a,b&growthStatus=evergreen`)
-   * so filtered views are deep-linkable. Unknown values are ignored.
+   * so filtered views are deep-linkable. Unknown values are ignored. `all` selects
+   * every option, overriding a category's default. A category missing from the
+   * query string keeps its default.
    */
   private readFiltersFromUrl(): void {
     const categories = Object.keys(this.filtersValue);
@@ -152,15 +160,21 @@ export default class ContentGridController extends Controller {
           .map((cb) => cb.dataset.filterType)
           .filter((type): type is string => Boolean(type))
       );
+      known.add("all");
       const selected = [...new Set(raw.split(","))].filter((value) => known.has(value));
 
-      filters[category] = selected.length > 0 ? selected : ["all"];
+      if (selected.length === 0) continue;
+      filters[category] = selected.includes("all") ? ["all"] : selected;
     }
 
     this.filtersValue = filters;
   }
 
-  /** Mirrors the selected filters into the query string without adding history entries. */
+  /**
+   * Mirrors the selected filters into the query string without adding history
+   * entries. A category at its default is left out; "All" is written as `all`
+   * only when the category's default is something else.
+   */
   private writeFiltersToUrl(): void {
     const categories = Object.keys(this.filtersValue);
     if (categories.length === 0) return;
@@ -169,8 +183,10 @@ export default class ContentGridController extends Controller {
 
     for (const category of categories) {
       const selected = this.filtersValue[category] || ["all"];
-      if (selected.includes("all")) {
+      if (this.isSameSelection(selected, this.defaultFor(category))) {
         url.searchParams.delete(category);
+      } else if (selected.includes("all")) {
+        url.searchParams.set(category, "all");
       } else {
         url.searchParams.set(category, selected.join(","));
       }
@@ -183,6 +199,25 @@ export default class ContentGridController extends Controller {
 
   private hasActiveFilters(): boolean {
     return Object.values(this.filtersValue).some((selected) => !selected.includes("all"));
+  }
+
+  /** Whether every category is at its default, i.e. the server-rendered view. */
+  private isDefaultSelection(): boolean {
+    return Object.keys(this.filtersValue).every((category) =>
+      this.isSameSelection(this.filtersValue[category] || ["all"], this.defaultFor(category))
+    );
+  }
+
+  private defaultFor(category: string): string[] {
+    return this.defaultsValue[category] ?? ["all"];
+  }
+
+  private isSameSelection(a: string[], b: string[]): boolean {
+    if (a.includes("all") || b.includes("all")) {
+      return a.includes("all") && b.includes("all");
+    }
+    const set = new Set(a);
+    return set.size === new Set(b).size && b.every((value) => set.has(value));
   }
 
   /** Shows the selection in each filter's button: "Topic: Strategy" or "Topic: 2 selected". */
@@ -278,7 +313,14 @@ export default class ContentGridController extends Controller {
     this.gridTarget.setAttribute("aria-busy", "true");
 
     try {
-      const items = this.hasActiveFilters() ? await this.searchFiltered() : this.itemsValue;
+      let items: string[];
+      if (!this.hasActiveFilters()) {
+        items = this.itemsValue;
+      } else if (this.isDefaultSelection()) {
+        items = this.defaultItemsValue;
+      } else {
+        items = await this.searchFiltered();
+      }
 
       if (searchId !== this.searchId) {
         return;
