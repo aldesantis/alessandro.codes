@@ -15,24 +15,25 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
           node-version-file: package.json
-          cache: npm
-      - run: npm ci
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
 
       - name: Prettier
-        run: npx prettier --check .
+        run: pnpm exec prettier --check .
       - name: ESLint
-        run: npx eslint .
+        run: pnpm exec eslint .
       - name: Content index is up to date
         run: |
-          npm run zendo:reindex
+          pnpm run zendo:reindex
           git diff --exit-code -- src/data/index.json || {
-            echo "::error::src/data/index.json is stale. Run 'npm run zendo:reindex' and commit the result."
+            echo "::error::src/data/index.json is stale. Run 'pnpm run zendo:reindex' and commit the result."
             exit 1
           }
       - name: Type check
-        run: npx astro check
+        run: pnpm exec astro check
       - name: Build
-        run: npx astro build
+        run: pnpm exec astro build

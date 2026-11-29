@@ -1,0 +1,12 @@
+allowBuilds:
+  esbuild: true
+  fsevents: true
+  sharp: true
+minimumReleaseAgeExclude:
+  - eslint-plugin-astro@3.2.3
+
+# Peer auto-install otherwise picks @emnapi/runtime 2.0.0-beta, which breaks
+# astro check against @emnapi/core 1.x.
+overrides:
+  "@emnapi/core": 1.11.3
+  "@emnapi/runtime": 1.11.3

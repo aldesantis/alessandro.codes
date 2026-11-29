@@ -9,8 +9,8 @@ This is a static website built with modern web technologies that serves as both 
 ## Development
 
 1. Clone the repository
-2. Install dependencies: `npm install`
-3. Start the development server: `npm run dev`
+2. Install dependencies: `pnpm install`
+3. Start the development server: `pnpm dev`
 4. Visit `http://localhost:4321`
 
 ## License

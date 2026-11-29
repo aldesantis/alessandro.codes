@@ -1,4 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "git config --global url.\"https://github.com/\".insteadOf ssh://git@github.com/ && npm install"
+  "installCommand": "git config --global url.\"https://github.com/\".insteadOf ssh://git@github.com/ && npx --yes pnpm@12.11.2 install --frozen-lockfile"
 }

@@ -7,8 +7,8 @@ src/components/ui/Link.astro
 **/*.md
 **/*.mdx
 
-# Ignore package-lock.json
-package-lock.json
+# Ignore pnpm-lock.yaml
+pnpm-lock.yaml
 
 # Ignore generated data file
 src/data/index.json 

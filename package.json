@@ -12,16 +12,17 @@
     "astro": "astro",
     "lint": "prettier --check . && eslint . && astro check",
     "format": "prettier --write . && eslint --fix .",
-    "zendo": "npx tsx node_modules/zendo/src/cli/bin.ts",
-    "zendo:fetch": "npx tsx node_modules/zendo/src/cli/bin.ts fetch",
-    "zendo:reindex": "npx tsx node_modules/zendo/src/cli/bin.ts reindex",
-    "zendo:build": "npx tsx node_modules/zendo/src/cli/bin.ts build",
-    "zendo:update": "npm run zendo:build && git add src/data/index.json src/content && git commit -m 'Update content' && git push",
+    "zendo": "tsx node_modules/zendo/src/cli/bin.ts",
+    "zendo:fetch": "tsx node_modules/zendo/src/cli/bin.ts fetch",
+    "zendo:reindex": "tsx node_modules/zendo/src/cli/bin.ts reindex",
+    "zendo:build": "tsx node_modules/zendo/src/cli/bin.ts build",
+    "zendo:update": "pnpm run zendo:build && git add src/data/index.json src/content && git commit -m 'Update content' && git push",
     "tsc": "tsc"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/vercel": "^11.0.22",
     "@hotwired/stimulus": "^3.2.2",
@@ -50,11 +51,8 @@
     "globals": "^17.14.0",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
+    "tsx": "^4.23.15",
     "typescript-eslint": "^8.74.0"
   },
-  "allowScripts": {
-    "esbuild@0.28.1": true,
-    "fsevents@2.3.3": true,
-    "sharp@0.34.5": true
-  }
+  "packageManager": "pnpm@12.11.2"
 }
