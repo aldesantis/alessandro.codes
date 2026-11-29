@@ -1,0 +1,21 @@
+{
+  "enabledPlugins": {
+    "emil-design-eng@alessandro-codes": true,
+    "mobile-native@alessandro-codes": true,
+    "review-animations@alessandro-codes": true,
+    "improve-animations@alessandro-codes": true,
+    "find-animation-opportunities@alessandro-codes": true,
+    "break-ui@alessandro-codes": true,
+    "animate@alessandro-codes": true,
+    "web-design-guidelines@alessandro-codes": true,
+    "impeccable@alessandro-codes": true
+  },
+  "extraKnownMarketplaces": {
+    "alessandro-codes": {
+      "source": {
+        "source": "directory",
+        "path": "./"
+      }
+    }
+  }
+}
