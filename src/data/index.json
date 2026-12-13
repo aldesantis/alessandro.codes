@@ -1028,6 +1028,16 @@
   },
   {
     "ids": [
+      "A Service Advantage Is a Counter-Positioning Moat",
+      "a-service-advantage-is-a-counter-positioning-moat"
+    ],
+    "slug": "a-service-advantage-is-a-counter-positioning-moat",
+    "type": "articles",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
       "A Slice of My Life: What I Do, Why I Have Money, and How It All Works",
       "a-slice-of-my-life-what-i-do-why-i-have-money-and-how-it-all-works"
     ],
@@ -1655,6 +1665,17 @@
       "ais-trillion-dollar-opportunity-context-graphs"
     ],
     "slug": "ais-trillion-dollar-opportunity-context-graphs",
+    "type": "articles",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
+      "Alex Lieberman’s Post",
+      "alex-lieberman’s-post",
+      "alex-liebermans-post"
+    ],
+    "slug": "alex-liebermans-post",
     "type": "articles",
     "outboundLinks": [],
     "inboundLinks": []
@@ -9469,6 +9490,16 @@
   },
   {
     "ids": [
+      "Keeping the Flame",
+      "keeping-the-flame"
+    ],
+    "slug": "keeping-the-flame",
+    "type": "articles",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
       "Kyle Denhoff’s Post",
       "kyle-denhoff’s-post",
       "kyle-denhoffs-post"
@@ -12865,6 +12896,16 @@
       "stay-strong-never-let-ai-fill-your-blank-page"
     ],
     "slug": "stay-strong-never-let-ai-fill-your-blank-page",
+    "type": "articles",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
+      "Stepping Stones in Possibility Space",
+      "stepping-stones-in-possibility-space"
+    ],
+    "slug": "stepping-stones-in-possibility-space",
     "type": "articles",
     "outboundLinks": [],
     "inboundLinks": []
@@ -18565,6 +18606,16 @@
   },
   {
     "ids": [
+      "Alice’s Adventures In Wonderland",
+      "alices-adventures-in-wonderland"
+    ],
+    "slug": "alices-adventures-in-wonderland",
+    "type": "books",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
       "All I Really Need to Know I Learned in Kindergarten",
       "all-i-really-need-to-know-i-learned-in-kindergarten"
     ],
@@ -20967,6 +21018,16 @@
       "harry-potter-and-the-cursed-child-parts-one-and-two"
     ],
     "slug": "harry-potter-and-the-cursed-child-parts-one-and-two",
+    "type": "books",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
+      "HBR’s 10 Must Reads on Managing Yourself",
+      "hbrs-10-must-reads-on-managing-yourself"
+    ],
+    "slug": "hbrs-10-must-reads-on-managing-yourself",
     "type": "books",
     "outboundLinks": [],
     "inboundLinks": []
@@ -24175,6 +24236,16 @@
   },
   {
     "ids": [
+      "Red Rising",
+      "red-rising"
+    ],
+    "slug": "red-rising",
+    "type": "books",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
       "Refinery29 Money Diaries",
       "refinery29-money-diaries"
     ],
@@ -25004,6 +25075,16 @@
   },
   {
     "ids": [
+      "Stumbling on Happiness",
+      "stumbling-on-happiness"
+    ],
+    "slug": "stumbling-on-happiness",
+    "type": "books",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
       "Success Is a Numbers Game",
       "success-is-a-numbers-game"
     ],
@@ -25236,6 +25317,16 @@
       "the-80-20-principle-third-edition"
     ],
     "slug": "the-80-20-principle-third-edition",
+    "type": "books",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
+      "The Agi Chronicles",
+      "the-agi-chronicles"
+    ],
+    "slug": "the-agi-chronicles",
     "type": "books",
     "outboundLinks": [],
     "inboundLinks": []
@@ -26423,6 +26514,16 @@
   },
   {
     "ids": [
+      "The Law of the Sublime",
+      "the-law-of-the-sublime"
+    ],
+    "slug": "the-law-of-the-sublime",
+    "type": "books",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
       "The Leader Lab",
       "the-leader-lab"
     ],
@@ -26517,16 +26618,6 @@
       "the-location-of-culture"
     ],
     "slug": "the-location-of-culture",
-    "type": "books",
-    "outboundLinks": [],
-    "inboundLinks": []
-  },
-  {
-    "ids": [
-      "The Long and the Short of It",
-      "the-long-and-the-short-of-it"
-    ],
-    "slug": "the-long-and-the-short-of-it",
     "type": "books",
     "outboundLinks": [],
     "inboundLinks": []
