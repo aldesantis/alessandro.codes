@@ -4,6 +4,7 @@ allowBuilds:
   sharp: true
 minimumReleaseAgeExclude:
   - eslint-plugin-astro@3.2.3
+  - tsx@4.23.16
 
 # Peer auto-install otherwise picks @emnapi/runtime 2.0.0-beta, which breaks
 # astro check against @emnapi/core 1.x.
