@@ -1484,6 +1484,17 @@
   },
   {
     "ids": [
+      "Agency. Or Why We Love Game of Thrones and Lord of the Rings.",
+      "agency.-or-why-we-love-game-of-thrones-and-lord-of-the-rings.",
+      "agency-or-why-we-love-game-of-thrones-and-lord-of-the-rings"
+    ],
+    "slug": "agency-or-why-we-love-game-of-thrones-and-lord-of-the-rings",
+    "type": "articles",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
       "Agency Strategy: A CEO’s Handbook",
       "agency-strategy-a-ceo’s-handbook",
       "agency-strategy-a-ceos-handbook"
@@ -12697,6 +12708,17 @@
   },
   {
     "ids": [
+      "Software Ate the World. Now It’s Starving to Death.",
+      "software-ate-the-world.-now-its-starving-to-death.",
+      "software-ate-the-world-now-its-starving-to-death"
+    ],
+    "slug": "software-ate-the-world-now-its-starving-to-death",
+    "type": "articles",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
       "Software With a Soul: AI’s Underestimated Frontier",
       "software-with-a-soul-ai’s-underestimated-frontier",
       "software-with-a-soul-ais-underestimated-frontier"
@@ -13090,6 +13112,16 @@
       "surprise-its-a-blind-box-world"
     ],
     "slug": "surprise-its-a-blind-box-world",
+    "type": "articles",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
+      "Surprising Implications of Treating Self-Help as Art",
+      "surprising-implications-of-treating-self-help-as-art"
+    ],
+    "slug": "surprising-implications-of-treating-self-help-as-art",
     "type": "articles",
     "outboundLinks": [],
     "inboundLinks": []
@@ -17907,6 +17939,16 @@
       "writer-builders"
     ],
     "slug": "writer-builders",
+    "type": "articles",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
+      "Writing as a Thinking Tool",
+      "writing-as-a-thinking-tool"
+    ],
+    "slug": "writing-as-a-thinking-tool",
     "type": "articles",
     "outboundLinks": [],
     "inboundLinks": []
@@ -24362,16 +24404,6 @@
       "rich-dad-poor-dad"
     ],
     "slug": "rich-dad-poor-dad",
-    "type": "books",
-    "outboundLinks": [],
-    "inboundLinks": []
-  },
-  {
-    "ids": [
-      "Rich20Something",
-      "rich20something"
-    ],
-    "slug": "rich20something",
     "type": "books",
     "outboundLinks": [],
     "inboundLinks": []
@@ -40163,6 +40195,16 @@
       "ricotta-and-saffron-pasta"
     ],
     "slug": "ricotta-and-saffron-pasta",
+    "type": "recipes",
+    "outboundLinks": [],
+    "inboundLinks": []
+  },
+  {
+    "ids": [
+      "Roast chicken thighs with potatoes",
+      "roast-chicken-thighs-with-potatoes"
+    ],
+    "slug": "roast-chicken-thighs-with-potatoes",
     "type": "recipes",
     "outboundLinks": [],
     "inboundLinks": []
