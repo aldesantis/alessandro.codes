@@ -28770,16 +28770,6 @@
   },
   {
     "ids": [
-      "00 flour",
-      "00-flour"
-    ],
-    "slug": "00-flour",
-    "type": "ingredients",
-    "outboundLinks": [],
-    "inboundLinks": []
-  },
-  {
-    "ids": [
       "All-purpose flour",
       "all-purpose-flour"
     ],
@@ -29540,16 +29530,6 @@
   },
   {
     "ids": [
-      "Dried chili pepper",
-      "dried-chili-pepper"
-    ],
-    "slug": "dried-chili-pepper",
-    "type": "ingredients",
-    "outboundLinks": [],
-    "inboundLinks": []
-  },
-  {
-    "ids": [
       "Dried porcini mushrooms",
       "dried-porcini-mushrooms"
     ],
@@ -29670,16 +29650,6 @@
   },
   {
     "ids": [
-      "Fine salt",
-      "fine-salt"
-    ],
-    "slug": "fine-salt",
-    "type": "ingredients",
-    "outboundLinks": [],
-    "inboundLinks": []
-  },
-  {
-    "ids": [
       "Fior di latte mozzarella",
       "fior-di-latte-mozzarella"
     ],
@@ -29742,20 +29712,9 @@
   {
     "ids": [
       "Fresh cilantro",
-      "fresh-coriander",
       "fresh-cilantro"
     ],
     "slug": "fresh-cilantro",
-    "type": "ingredients",
-    "outboundLinks": [],
-    "inboundLinks": []
-  },
-  {
-    "ids": [
-      "Fresh cilantro",
-      "fresh-coriander"
-    ],
-    "slug": "fresh-coriander",
     "type": "ingredients",
     "outboundLinks": [],
     "inboundLinks": []
@@ -29766,16 +29725,6 @@
       "fresh-ginger"
     ],
     "slug": "fresh-ginger",
-    "type": "ingredients",
-    "outboundLinks": [],
-    "inboundLinks": []
-  },
-  {
-    "ids": [
-      "Fresh liquid cream",
-      "fresh-liquid-cream"
-    ],
-    "slug": "fresh-liquid-cream",
     "type": "ingredients",
     "outboundLinks": [],
     "inboundLinks": []
@@ -30303,16 +30252,6 @@
   },
   {
     "ids": [
-      "Meat broth",
-      "meat-broth"
-    ],
-    "slug": "meat-broth",
-    "type": "ingredients",
-    "outboundLinks": [],
-    "inboundLinks": []
-  },
-  {
-    "ids": [
       "Meat extract",
       "meat-extract"
     ],
@@ -30494,16 +30433,6 @@
   },
   {
     "ids": [
-      "Medium onion",
-      "onion"
-    ],
-    "slug": "onion",
-    "type": "ingredients",
-    "outboundLinks": [],
-    "inboundLinks": []
-  },
-  {
-    "ids": [
       "Orange juice",
       "orange-juice"
     ],
@@ -30568,16 +30497,6 @@
       "panko"
     ],
     "slug": "panko",
-    "type": "ingredients",
-    "outboundLinks": [],
-    "inboundLinks": []
-  },
-  {
-    "ids": [
-      "Paprika",
-      "paprika"
-    ],
-    "slug": "paprika",
     "type": "ingredients",
     "outboundLinks": [],
     "inboundLinks": []
@@ -30688,16 +30607,6 @@
       "peeled-tomatoes"
     ],
     "slug": "peeled-tomatoes",
-    "type": "ingredients",
-    "outboundLinks": [],
-    "inboundLinks": []
-  },
-  {
-    "ids": [
-      "Pepper",
-      "pepper"
-    ],
-    "slug": "pepper",
     "type": "ingredients",
     "outboundLinks": [],
     "inboundLinks": []
@@ -31349,16 +31258,6 @@
   },
   {
     "ids": [
-      "Toasted sesame oil",
-      "toasted-sesame-oil"
-    ],
-    "slug": "toasted-sesame-oil",
-    "type": "ingredients",
-    "outboundLinks": [],
-    "inboundLinks": []
-  },
-  {
-    "ids": [
       "Toasted sesame seeds",
       "toasted-sesame-seeds"
     ],
@@ -31413,16 +31312,6 @@
       "tortillas"
     ],
     "slug": "tortillas",
-    "type": "ingredients",
-    "outboundLinks": [],
-    "inboundLinks": []
-  },
-  {
-    "ids": [
-      "Turmeric",
-      "turmeric"
-    ],
-    "slug": "turmeric",
     "type": "ingredients",
     "outboundLinks": [],
     "inboundLinks": []
@@ -31493,16 +31382,6 @@
       "vegan-ricotta"
     ],
     "slug": "vegan-ricotta",
-    "type": "ingredients",
-    "outboundLinks": [],
-    "inboundLinks": []
-  },
-  {
-    "ids": [
-      "Vegetable oil",
-      "vegetable-oil"
-    ],
-    "slug": "vegetable-oil",
     "type": "ingredients",
     "outboundLinks": [],
     "inboundLinks": []
@@ -31583,16 +31462,6 @@
       "white-onion"
     ],
     "slug": "white-onion",
-    "type": "ingredients",
-    "outboundLinks": [],
-    "inboundLinks": []
-  },
-  {
-    "ids": [
-      "White pepper",
-      "white-pepper"
-    ],
-    "slug": "white-pepper",
     "type": "ingredients",
     "outboundLinks": [],
     "inboundLinks": []
