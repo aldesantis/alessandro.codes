@@ -141,6 +141,20 @@ function normalizeUnit(unit: string): string {
   return unit.trim().toLowerCase();
 }
 
+/**
+ * Reduces the spellings of a unit to one ("grams" → "g", "sprigs" → "sprig"),
+ * so quantities can be summed. Plain counts have no unit.
+ */
+export function canonicalUnit(unit?: string): string | undefined {
+  const key = unit ? normalizeUnit(unit) : "";
+
+  if (!key || key === "count") {
+    return undefined;
+  }
+
+  return METRIC_UNITS[key]?.symbol ?? ABBREVIATIONS[key] ?? inflect(key, false);
+}
+
 /** Whether a unit's quantity should follow the servings stepper. */
 export function isScalableUnit(unit?: string): boolean {
   return !unit || !UNSCALABLE_UNITS.has(normalizeUnit(unit));
